@@ -1,0 +1,12 @@
+# DigitalPersona U.are.U 4500 (and 4000/4000B) — allow non-root access so the
+# fingerprint helper can open the reader without running as root.
+#
+# Install:
+#   sudo cp 60-fingerprint-uru4500.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# Then unplug and replug the reader.
+#
+# Vendor 05ba = DigitalPersona, Inc. / HID Global.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="05ba", ATTRS{idProduct}=="000a", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="05ba", ATTRS{idProduct}=="0007", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="05ba", ATTRS{idProduct}=="0008", MODE="0660", TAG+="uaccess"
